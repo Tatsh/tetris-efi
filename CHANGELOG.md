@@ -9,6 +9,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `tetris.efi` from the 0.0.2 release hung at start-up. The build machine compiled the code and the
+  gnu-efi library for x86-64-v3. UEFI firmware does not enable AVX, and older CPUs lack BMI2. EFI
+  code is now compiled with `-march=x86-64`, and release builds link a gnu-efi library compiled for
+  the same baseline.
+
 ## [0.0.2] - 2026-12-22
 
 ### Added

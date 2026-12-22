@@ -17,7 +17,20 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install tools
-        run: sudo apt-get update -y && sudo apt-get install -y gnu-efi mtools ninja-build xorriso
+        run: sudo apt-get update -y && sudo apt-get install -y mtools ninja-build xorriso
+      - env:
+          GNU_EFI_SHA256: '40b61e842a4efcbf80f3e53b2f220c044e8cfe46eb4dd6396c83b751240b1c0d'
+          GNU_EFI_VERSION: '4.0.4'
+        name: Build gnu-efi
+        run: |
+          cd "$RUNNER_TEMP" || exit 1
+          curl -fsSL -o gnu-efi.tar.gz \
+            "https://github.com/ncroxon/gnu-efi/archive/${GNU_EFI_VERSION}.tar.gz"
+          echo "${GNU_EFI_SHA256}  gnu-efi.tar.gz" | sha256sum -c -
+          tar xf gnu-efi.tar.gz
+          make -C "gnu-efi-${GNU_EFI_VERSION}" CFLAGS=-march=x86-64
+          sudo make -C "gnu-efi-${GNU_EFI_VERSION}" CFLAGS=-march=x86-64 LIBDIR=/usr/lib PREFIX=/usr \
+            install
       - env:
           BUILD_TYPE: '${{ matrix.build-type }}'
         name: Configure
