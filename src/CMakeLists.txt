@@ -1,4 +1,7 @@
-set(TETRIS_EFI_COMPILE_OPTIONS -fno-stack-protector -fpic -fshort-wchar -mno-red-zone -Wall)
+# UEFI has no C library. Without -ffreestanding, GCC replaces some loops with calls to functions such
+# as strlen.
+set(TETRIS_EFI_COMPILE_OPTIONS -ffreestanding -fno-stack-protector -fpic -fshort-wchar -mno-red-zone
+                                -Wall)
 set(TETRIS_EFI_INCLUDE_DIRS /usr/include/efi /usr/include/efi/protocol)
 if(CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL "x86_64")
   list(APPEND TETRIS_EFI_INCLUDE_DIRS /usr/include/efi/${CMAKE_HOST_SYSTEM_PROCESSOR})
@@ -31,7 +34,7 @@ endif()
 add_custom_target(
   ${TETRIS_SO} ALL
   COMMAND
-    ld -nostdlib -znocombreloc -T ${EFI_LDS} -shared -Bsymbolic -L /usr/lib64 -L /usr/lib
+    ld -nostdlib -znocombreloc -z defs -T ${EFI_LDS} -shared -Bsymbolic -L /usr/lib64 -L /usr/lib
     ${EFI_CRT_OBJS} $<TARGET_OBJECTS:tetris_core> $<TARGET_OBJECTS:tetris_main> -o
     ${CMAKE_BINARY_DIR}/${TETRIS_SO} -lefi -lgnuefi
   DEPENDS tetris_core tetris_main

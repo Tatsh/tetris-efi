@@ -9,6 +9,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `tetris.efi` no longer hangs at start-up when built with optimisation such as `-O2`. GCC replaced
+  a character-counting loop with a call to `strlen`, a function gnu-efi does not provide. The code
+  is now compiled with `-ffreestanding`, and the link fails on any unresolved symbol.
+
 ## [0.0.1] - 2026-05-08
 
 ### Added
