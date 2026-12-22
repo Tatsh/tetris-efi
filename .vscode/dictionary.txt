@@ -6,6 +6,7 @@ bsymbolic
 buildsystems
 cdrom
 cdrtools
+cflags
 chainloaded
 cmocka
 coveragerc
