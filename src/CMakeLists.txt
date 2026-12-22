@@ -47,24 +47,27 @@ add_custom_target(
           ${CMAKE_BINARY_DIR}/${TETRIS_SO} ${CMAKE_BINARY_DIR}/${TETRIS_EFI}
   DEPENDS ${TETRIS_SO})
 
-# Minimal UEFI-bootable ISO. No bootloader: the EFI System Partition image is exposed via El
-# Torito (platform 0xEF) and UEFI firmware loads \EFI\BOOT\BOOTX64.EFI directly.
-find_program(MFORMAT mformat REQUIRED)
-find_program(MMD mmd REQUIRED)
-find_program(MCOPY mcopy REQUIRED)
-find_program(MKISOFS NAMES xorrisofs mkisofs genisoimage REQUIRED)
-add_custom_target(
-  ${TETRIS_ISO} ALL
-  COMMAND ${CMAKE_COMMAND} -E rm -rf iso_root
-  COMMAND ${CMAKE_COMMAND} -E make_directory iso_root
-  COMMAND dd if=/dev/zero of=iso_root/efi.img bs=1024 count=1024 status=none
-  COMMAND ${MFORMAT} -i iso_root/efi.img -v EFIBOOT
-  COMMAND ${MMD} -i iso_root/efi.img ::/EFI ::/EFI/BOOT
-  COMMAND ${MCOPY} -i iso_root/efi.img ${CMAKE_BINARY_DIR}/${TETRIS_EFI} ::/EFI/BOOT/BOOTX64.EFI
-  COMMAND ${MKISOFS} -V tetris -o ${CMAKE_BINARY_DIR}/${TETRIS_ISO}
-          -eltorito-platform efi -eltorito-boot efi.img -no-emul-boot
-          iso_root
-  WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
-  DEPENDS ${TETRIS_EFI}
-  COMMENT "Building minimal UEFI ISO ${TETRIS_ISO} (no bootloader).")
-set_property(DIRECTORY ${CMAKE_BINARY_DIR} APPEND PROPERTY ADDITIONAL_MAKE_CLEAN_FILES iso_root)
+if(BUILD_ISO)
+  # Minimal UEFI-bootable ISO. No bootloader: the EFI System Partition image is exposed via El
+  # Torito (platform 0xEF) and UEFI firmware loads \EFI\BOOT\BOOTX64.EFI directly.
+  find_program(MFORMAT mformat REQUIRED)
+  find_program(MMD mmd REQUIRED)
+  find_program(MCOPY mcopy REQUIRED)
+  find_program(MKISOFS NAMES xorrisofs mkisofs genisoimage REQUIRED)
+  add_custom_target(
+    ${TETRIS_ISO} ALL
+    COMMAND ${CMAKE_COMMAND} -E rm -rf iso_root
+    COMMAND ${CMAKE_COMMAND} -E make_directory iso_root
+    COMMAND dd if=/dev/zero of=iso_root/efi.img bs=1024 count=1024 status=none
+    COMMAND ${MFORMAT} -i iso_root/efi.img -v EFIBOOT
+    COMMAND ${MMD} -i iso_root/efi.img ::/EFI ::/EFI/BOOT
+    COMMAND ${MCOPY} -i iso_root/efi.img ${CMAKE_BINARY_DIR}/${TETRIS_EFI}
+            ::/EFI/BOOT/BOOTX64.EFI
+    COMMAND ${MKISOFS} -V tetris -o ${CMAKE_BINARY_DIR}/${TETRIS_ISO}
+            -eltorito-platform efi -eltorito-boot efi.img -no-emul-boot
+            iso_root
+    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
+    DEPENDS ${TETRIS_EFI}
+    COMMENT "Building minimal UEFI ISO ${TETRIS_ISO} (no bootloader).")
+  set_property(DIRECTORY ${CMAKE_BINARY_DIR} APPEND PROPERTY ADDITIONAL_MAKE_CLEAN_FILES iso_root)
+endif()

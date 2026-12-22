@@ -9,6 +9,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `BUILD_ISO` CMake option (default `ON`). With `-DBUILD_ISO=OFF`, only `tetris.efi` is built, and
+  `mtools` and an ISO builder are not required.
+
 ### Fixed
 
 - `tetris.efi` no longer hangs at start-up when built with optimisation such as `-O2`. GCC replaced

@@ -6,6 +6,7 @@ project(
   LANGUAGES C
   VERSION 0.0.1)
 
+option(BUILD_ISO "Build the UEFI-bootable ISO image." ON)
 option(BUILD_TESTS "Build tests." OFF)
 
 set(TETRIS tetris)
@@ -38,8 +39,10 @@ endif()
 # in src/.
 add_subdirectory(src)
 
-find_program(QEMU qemu-system-x86_64)
-if(NOT QEMU-NOTFOUND)
+if(BUILD_ISO)
+  find_program(QEMU qemu-system-x86_64)
+endif()
+if(QEMU)
   find_file(
     OVMF_CODE
     NAMES OVMF_CODE.fd

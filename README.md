@@ -73,6 +73,8 @@ that supports `-eltorito-platform efi` (`xorrisofs` from `xorriso`, or `mkisofs`
 5. `cmake -G Ninja ..` (or `cmake ..` for Make)
 6. `ninja` (or `make`)
 
+Configure with `-DBUILD_ISO=OFF` to build `tetris.efi` alone, without `mtools` or an ISO builder.
+
 Output: `tetris.efi` and a minimal UEFI-bootable `tetris.iso` (~1.4 MB). The ISO contains a
 single FAT EFI System Partition image carrying `\EFI\BOOT\BOOTX64.EFI`, exposed via El Torito
 with platform ID 0xEF. UEFI firmware loads that file directly — no GRUB or other bootloader.
