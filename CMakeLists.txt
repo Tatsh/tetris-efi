@@ -4,7 +4,7 @@ project(
   DESCRIPTION "A Tetris clone that runs as a UEFI application."
   HOMEPAGE_URL "https://github.com/Tatsh/tetris-efi"
   LANGUAGES C
-  VERSION 0.0.2)
+  VERSION 0.0.3)
 
 option(BUILD_ISO "Build the UEFI-bootable ISO image." ON)
 option(BUILD_TESTS "Build tests." OFF)

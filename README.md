@@ -5,7 +5,7 @@
 [![C](https://img.shields.io/badge/C-00599C?logo=c)](<https://en.wikipedia.org/wiki/C_(programming_language)>)
 [![GitHub tag (with filter)](https://img.shields.io/github/v/tag/Tatsh/tetris-efi)](https://github.com/Tatsh/tetris-efi/tags)
 [![License](https://img.shields.io/github/license/Tatsh/tetris-efi)](https://github.com/Tatsh/tetris-efi/blob/master/LICENSE.txt)
-[![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/Tatsh/tetris-efi/v0.0.2/master)](https://github.com/Tatsh/tetris-efi/compare/v0.0.2...master)
+[![GitHub commits since latest release (by SemVer including pre-releases)](https://img.shields.io/github/commits-since/Tatsh/tetris-efi/v0.0.3/master)](https://github.com/Tatsh/tetris-efi/compare/v0.0.3...master)
 [![CodeQL](https://github.com/Tatsh/tetris-efi/actions/workflows/codeql-actions.yml/badge.svg)](https://github.com/Tatsh/tetris-efi/actions/workflows/codeql-actions.yml)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-blue?logo=dependabot)](https://github.com/dependabot)
 [![GitHub Pages](https://github.com/Tatsh/tetris-efi/actions/workflows/pages.yml/badge.svg)](https://tatsh.github.io/tetris-efi/)

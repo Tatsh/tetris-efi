@@ -9,6 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-22
+
 ### Fixed
 
 - `tetris.efi` from the 0.0.2 release hung at start-up. The build machine compiled the code and the
@@ -47,6 +49,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   that boots the ISO under OVMF.
 - cmocka-based host tests for piece and game logic, gated behind `-DBUILD_TESTS=ON`.
 
-[unreleased]: https://github.com/Tatsh/tetris-efi/compare/v0.0.2...HEAD
+[unreleased]: https://github.com/Tatsh/tetris-efi/compare/v0.0.3...HEAD
+[0.0.3]: https://github.com/Tatsh/tetris-efi/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/Tatsh/tetris-efi/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/Tatsh/tetris-efi/releases/tag/v0.0.1
