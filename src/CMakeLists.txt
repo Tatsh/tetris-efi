@@ -5,6 +5,9 @@ set(TETRIS_EFI_COMPILE_OPTIONS -ffreestanding -fno-stack-protector -fpic -fshort
 set(TETRIS_EFI_INCLUDE_DIRS /usr/include/efi /usr/include/efi/protocol)
 if(CMAKE_HOST_SYSTEM_PROCESSOR STREQUAL "x86_64")
   list(APPEND TETRIS_EFI_INCLUDE_DIRS /usr/include/efi/${CMAKE_HOST_SYSTEM_PROCESSOR})
+  # UEFI firmware does not enable AVX state, and some distributions configure compilers to target
+  # x86-64-v3 by default.
+  list(APPEND TETRIS_EFI_COMPILE_OPTIONS -march=x86-64)
 endif()
 
 # Game logic, separate from the entry point so tests can link it without pulling in efi_main.
