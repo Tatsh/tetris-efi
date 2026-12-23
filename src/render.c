@@ -242,22 +242,28 @@ void render(void) {
     draw_text(score_x, digits_y, font_scale, score_buf, white);
 
     /*
-     * Version + project URL stacked below the score, in a smaller dim font.
-     * Floor of 2 keeps it readable on small GOP modes.
+     * Version, project URL, copyright, and licence lines are stacked below the score in a
+     * smaller dim font. The scale shrinks until the widest line fits between the score column and
+     * the right edge.
      */
+    const char *info_lines[] = {"v" TETRIS_VERSION_STR,
+                                TETRIS_WEBSITE_STR,
+                                "Copyright (c) 2026 Andrew Udvare.",
+                                "Released under the MIT license."};
+    const UINTN info_count = sizeof(info_lines) / sizeof(info_lines[0]);
+    UINTN info_max_w = screen_width > score_x + 10 ? screen_width - score_x - 10 : 0;
     UINTN info_scale = font_scale / 3 + 1;
-    if (info_scale < 2) {
-        info_scale = 2;
+    for (UINTN i = 0; i < info_count; i++) {
+        while (info_scale > 1 && text_width(info_lines[i], info_scale) > info_max_w) {
+            info_scale--;
+        }
     }
     UINTN info_line_h = 5 * info_scale + 2 * info_scale;
     UINTN info_y = digits_y + 5 * font_scale + 3 * font_scale;
     UINT32 dim = 0x00808080;
-    draw_text(score_x, info_y, info_scale, "v" TETRIS_VERSION_STR, dim);
-    draw_text(score_x, info_y + 1 * info_line_h, info_scale, TETRIS_WEBSITE_STR, dim);
-    draw_text(
-        score_x, info_y + 2 * info_line_h, info_scale, "Copyright (c) 2026 Andrew Udvare.", dim);
-    draw_text(
-        score_x, info_y + 3 * info_line_h, info_scale, "Released under the MIT license.", dim);
+    for (UINTN i = 0; i < info_count; i++) {
+        draw_text(score_x, info_y + i * info_line_h, info_scale, info_lines[i], dim);
+    }
 
     if (game_over) {
         /*

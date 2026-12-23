@@ -9,6 +9,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Pieces fall one row every 300 ms instead of every 200 ms (`GRAVITY_PERIOD_TICKS` raised from 4 to
+  6).
+
+### Fixed
+
+- The machine reset about 5 minutes after the game started (the reset resembled a shutdown). The
+  UEFI boot manager arms a watchdog timer before starting a boot option, and the game never disabled
+  the watchdog. `run_game` now calls `SetWatchdogTimer` with a timeout of zero.
+- The version, URL, copyright, and licence lines below the score were clipped at the right edge on
+  smaller GOP modes (such as 1024x768). Their font now shrinks until the widest line fits.
+
 ## [0.0.3] - 2026-12-22
 
 ### Fixed

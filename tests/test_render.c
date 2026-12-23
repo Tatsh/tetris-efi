@@ -384,6 +384,25 @@ static void test_render_narrow_screen(void **state) {
     render();
 }
 
+// At 1024x768, the copyright line is wider than the space right of the score column at the
+// unshrunk info_scale. A dim info-text pixel inside the 10-pixel right margin means a line was
+// clipped.
+static void test_render_info_text_fits(void **state) {
+    (void)state;
+    will_return(__wrap_efi_call10, (UINT64)EFI_SUCCESS);
+    render();
+    UINTN dim_pixels = 0;
+    for (UINTN y = 0; y < screen_height; y++) {
+        for (UINTN x = 0; x < screen_width; x++) {
+            if (backbuffer[y * screen_width + x] == 0x00808080) {
+                dim_pixels++;
+                assert_true(x < screen_width - 10);
+            }
+        }
+    }
+    assert_true(dim_pixels > 0);
+}
+
 // Tiny cell_w forces the font_scale, info_scale, and ctrl_scale floor branches.
 static void test_render_tiny_cells(void **state) {
     (void)state;
@@ -427,6 +446,8 @@ int main(void) {
             test_render_narrow_screen, setup_for_render, teardown_for_render),
         cmocka_unit_test_setup_teardown(
             test_render_tiny_cells, setup_for_render, teardown_for_render),
+        cmocka_unit_test_setup_teardown(
+            test_render_info_text_fits, setup_for_render, teardown_for_render),
     };
     return cmocka_run_group_tests(tests, NULL, NULL);
 }
