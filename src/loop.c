@@ -5,6 +5,12 @@
 #include <efilib.h>
 
 EFI_STATUS run_game(void) {
+    /*
+     * Boot managers arm a 5-minute watchdog before starting a boot option. When the watchdog
+     * expires, firmware resets the machine. Disable the watchdog for the duration of the game.
+     */
+    uefi_call_wrapper(BS->SetWatchdogTimer, 4, 0, 0, 0, NULL);
+
     EFI_EVENT timer_event;
     EFI_STATUS status =
         uefi_call_wrapper(BS->CreateEvent, 5, EVT_TIMER, TPL_APPLICATION, NULL, NULL, &timer_event);

@@ -80,6 +80,16 @@ UINT64 __wrap_efi_call3(void *fn, UINT64 a, UINT64 b, UINT64 c) {
     return mock_type(UINT64);
 }
 
+UINT64 __wrap_efi_call4(void *fn, UINT64 a, UINT64 b, UINT64 c, UINT64 d) {
+    (void)fn;
+    (void)b;
+    (void)c;
+    (void)d;
+    // SetWatchdogTimer is the only four-argument call. A zero timeout disables the watchdog.
+    assert_int_equal(a, 0);
+    return EFI_SUCCESS;
+}
+
 UINT64 __wrap_efi_call5(void *fn, UINT64 a, UINT64 b, UINT64 c, UINT64 d, UINT64 e) {
     (void)fn;
     (void)a;

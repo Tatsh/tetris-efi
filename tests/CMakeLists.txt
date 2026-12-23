@@ -52,4 +52,4 @@ add_tetris_test(test_loop test_loop.c ${CMAKE_SOURCE_DIR}/src/loop.c
                 ${CMAKE_SOURCE_DIR}/src/piece.c)
 target_link_options(
   test_loop PRIVATE -Wl,--wrap=Print -Wl,--wrap=render -Wl,--wrap=efi_call1 -Wl,--wrap=efi_call2
-                    -Wl,--wrap=efi_call3 -Wl,--wrap=efi_call5)
+                    -Wl,--wrap=efi_call3 -Wl,--wrap=efi_call4 -Wl,--wrap=efi_call5)
