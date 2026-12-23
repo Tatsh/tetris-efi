@@ -15,8 +15,8 @@
 
 /** @brief Heartbeat timer period in 100 ns units (50 ms). */
 #define TIMER_PERIOD_100NS 500000
-/** @brief Number of heartbeats per gravity step (~200 ms). */
-#define GRAVITY_PERIOD_TICKS 4
+/** @brief Number of heartbeats per gravity step (~300 ms). */
+#define GRAVITY_PERIOD_TICKS 6
 /** @brief Number of heartbeats to lock a landed piece (~200 ms). */
 #define LOCK_DELAY_TICKS 4
 
